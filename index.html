@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komal Sanjay Kshirsagar | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===================== COLORS ===================== */
+        :root {
+            --primary-color: #0A66C2; /* LinkedIn Blue */
+            --bg-color: #f9f9f9;
+            --text-color: #1a1a1a;
+            --header-bg: #fff;
+        }
+        [data-theme="dark"] {
+            --bg-color: #1e1e1e;
+            --text-color: #f0f0f0;
+            --header-bg: #2a2a2a;
+            --primary-color: #66b2ff;
+        }
+
+        /* ===================== GLOBAL ===================== */
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif; }
+        body { color: var(--text-color); background-color: var(--bg-color); scroll-behavior: smooth; transition:0.5s; }
+        a { text-decoration:none; color:inherit; }
+
+        /* ===================== HEADER ===================== */
+        header { background: var(--header-bg); padding:20px 50px; position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 5px rgba(0,0,0,0.1); z-index:100; transition:0.5s; }
+        header nav a { margin-left:25px; font-weight:500; color:var(--text-color); cursor:pointer; }
+        header nav a:hover { color:var(--primary-color); }
+        .theme-toggle { cursor:pointer; padding:8px 12px; border:1px solid var(--primary-color); border-radius:5px; transition:0.3s; }
+        .theme-toggle:hover { background: var(--primary-color); color:#fff; }
+
+        /* ===================== HERO ===================== */
+        .hero { display:flex; align-items:center; justify-content:space-between; padding:80px 50px; background:#e6f0ff; }
+        .hero-text { max-width:600px; }
+        .hero-text h1 { font-size:36px; margin-bottom:15px; }
+        .hero-text p { font-size:16px; margin-bottom:20px; }
+        .hero-text .btn { padding:12px 25px; margin-right:15px; border:none; cursor:pointer; font-weight:500; border-radius:5px; transition:0.3s; }
+        .hero-text .btn-primary { background: var(--primary-color); color:#fff; }
+        .hero-text .btn-primary:hover { opacity:0.8; }
+        .hero-text .btn-secondary { background:#fff; color: var(--primary-color); border:2px solid var(--primary-color); }
+        .hero-text .btn-secondary:hover { background: var(--primary-color); color:#fff; }
+        .hero img { width:300px; border-radius:10px; }
+
+        /* ===================== SECTIONS ===================== */
+        section { padding:80px 50px; }
+        section h2 { font-size:28px; margin-bottom:25px; color: var(--primary-color); }
+
+        /* ===================== ABOUT ===================== */
+        .about { display:flex; flex-wrap:wrap; gap:40px; opacity:0; transform:translateY(50px); transition:1s; }
+        .about.visible { opacity:1; transform:translateY(0); }
+        .about-text { flex:1 1 400px; }
+        .education { flex:1 1 300px; background:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); transition:0.5s; }
+
+        /* ===================== SKILLS ===================== */
+        .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .skill-card { background: #ffffff; padding: 25px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: 0.4s; position: relative; }
+        .skill-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        .skill-card h3 { color: var(--primary-color); margin-bottom: 8px; }
+        .skill-card p { font-size: 14px; color: #555; }
+        .badge { position: absolute; top: 15px; right: 15px; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+        .badge.advanced { background: var(--primary-color); color: #fff; }
+        .badge.intermediate { background: #E6F0FF; color: var(--primary-color); }
+
+        /* ===================== SERVICES ===================== */
+        .services { display:flex; flex-wrap:wrap; gap:30px; }
+        .card { background:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); flex:1 1 300px; transition:0.5s; opacity:0; transform:translateY(50px); }
+        .card.visible { opacity:1; transform:translateY(0); }
+        .card:hover { transform:translateY(-5px); box-shadow:0 5px 15px rgba(0,0,0,0.15); }
+
+        /* ===================== PORTFOLIO ===================== */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .project-card { background: #ffffff; padding: 30px; border-radius: 20px; box-shadow: 0 12px 35px rgba(0,0,0,0.08); transition: 0.4s; }
+        .project-card:hover { transform: translateY(-10px); }
+        .project-role { color: var(--primary-color); font-weight: 500; margin-bottom: 10px; }
+        .project-card ul { margin: 15px 0; padding-left: 20px; font-size: 14px; }
+        .project-card li { margin-bottom: 6px; }
+        .tech { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--primary-color); font-weight: 500; }
+
+        /* ===================== CONTACT ===================== */
+        .contact { display:flex; flex-direction:column; max-width:500px; margin:auto; gap:20px; }
+        .contact input, .contact textarea { width:100%; padding:12px; border-radius:5px; border:1px solid #ccc; }
+        .contact button { padding:12px 25px; border:none; background: var(--primary-color); color:#fff; font-weight:500; cursor:pointer; border-radius:5px; transition:0.3s; }
+        .contact button:hover { opacity:0.8; }
+
+        /* ===================== FOOTER ===================== */
+        footer { text-align:center; padding:30px 50px; background:#fff; color:#777; transition:0.5s; }
+
+        @media(max-width:900px){ .hero { flex-direction:column; text-align:center; } .hero img { margin-top:30px; } }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo"><strong>Komal Sanjay Kshirsagar</strong></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+        <span class="theme-toggle" onclick="toggleTheme()">Toggle Theme</span>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>Komal Sanjay Kshirsagar</h1>
+        <p>Aspiring Full Stack Developer | Building Clean, Efficient, and Scalable Applications</p>
+        <button class="btn btn-primary" onclick="scrollToSection('portfolio')">View Portfolio</button>
+        <button class="btn btn-secondary" onclick="scrollToSection('contact')">Contact Me</button>
+    </div>
+    <img src="profile.png" alt="Komal Sanjay Kshirsagar">
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Me</h2>
+    <div class="about">
+        <div class="about-text">
+            <p>I am an MCA student and an aspiring Java / Full Stack Developer with hands-on experience in Core Java, Spring Boot, MySQL, HTML, and CSS. I enjoy building backend applications, developing REST APIs, and solving real-world problems through clean and efficient code.</p>
+            <p>My career goal is to grow as a skilled software developer in a professional environment where I can continuously learn, improve my technical skills, and contribute to innovative and user-friendly software solutions.</p>
+        </div>
+        <div class="education">
+            <h3>Master of Computer Application</h3>
+            <p>Pimpri Chinchwad University, 2026</p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skill-grid">
+
+        <div class="skill-card">
+            <h3>Java</h3>
+            <p>Core Java, OOPs, Exception Handling</p>
+            <span class="badge advanced">Advanced</span>
+        </div>
+
+        <div class="skill-card">
+            <h3>Spring Boot</h3>
+            <p>REST APIs, MVC Architecture</p>
+            <span class="badge advanced">Advanced</span>
+        </div>
+
+        <div class="skill-card">
+            <h3>SQL & MySQL</h3>
+            <p>Queries, Joins, Database Design</p>
+            <span class="badge intermediate">Intermediate</span>
+        </div>
+
+        <div class="skill-card">
+            <h3>HTML & CSS</h3>
+            <p>Responsive UI, Clean Layouts</p>
+            <span class="badge intermediate">Intermediate</span>
+        </div>
+
+        <div class="skill-card">
+            <h3>Tools</h3>
+            <p>Git, GitHub, Eclipse, IntelliJ</p>
+            <span class="badge intermediate">Comfortable</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <h2>Services</h2>
+    <div class="services">
+        <div class="card">
+            <h3>Full Stack Development</h3>
+            <p>Backend application development, REST API integration, and end-to-end project development.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+    <h2>Featured Projects</h2>
+    <div class="project-grid">
+
+        <div class="project-card">
+            <h3>Bank Management System</h3>
+            <p class="project-role">Java Backend Application</p>
+            <p>
+                Developed a secure banking system to manage customer
+                accounts and transactions with strong validation and
+                exception handling.
+            </p>
+            <ul>
+                <li>Account creation & transaction management</li>
+                <li>JDBC connectivity with MySQL</li>
+                <li>Robust exception handling</li>
+            </ul>
+            <span class="tech">Core Java • JDBC • MySQL</span>
+        </div>
+
+        <div class="project-card highlight">
+            <h3>E-Commerce Backend System</h3>
+            <p class="project-role">Spring Boot REST API</p>
+            <p>
+                Designed a scalable backend system for managing products,
+                users, orders, and authentication using RESTful APIs.
+            </p>
+            <ul>
+                <li>REST API design & implementation</li>
+                <li>Layered architecture (Controller–Service–Repository)</li>
+                <li>Database integration with MySQL</li>
+            </ul>
+            <span class="tech">Spring Boot • REST API • MySQL</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact</h2>
+    <div class="contact">
+        <!-- Formspree Contact Form -->
+        <form action="https://formspree.io/f/xnjjarrg" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <p>Email: komalkshirsagar0003@gmail.com</p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/komal-kshirsagar-" target="_blank">Komal Kshirsagar</a></p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    &copy; 2026 Komal Sanjay Kshirsagar. All rights reserved.
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+    function scrollToSection(id){ document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+    document.querySelectorAll('header nav a').forEach(link=>{ link.addEventListener('click', e=>{ e.preventDefault(); scrollToSection(link.getAttribute('href').substring(1)); }); });
+
+    const aboutSection=document.querySelector('.about');
+    const skills=document.querySelectorAll('.skill-card');
+    const cards=document.querySelectorAll('.card');
+    const projectCards=document.querySelectorAll('.project-card');
+
+    window.addEventListener('scroll',()=>{
+        const screenHeight=window.innerHeight;
+        if(aboutSection.getBoundingClientRect().top<screenHeight-100){ aboutSection.classList.add('visible'); }
+        skills.forEach(skill=>{ if(skill.getBoundingClientRect().top<screenHeight-50){ skill.style.opacity=1; skill.style.transform='translateY(0)'; } });
+        cards.forEach(card=>{ if(card.getBoundingClientRect().top<screenHeight-50){ card.classList.add('visible'); } });
+        projectCards.forEach(card=>{ if(card.getBoundingClientRect().top<screenHeight-50){ card.style.opacity=1; card.style.transform='translateY(0)'; } });
+    });
+
+    function toggleTheme(){ document.body.dataset.theme=document.body.dataset.theme==='dark'?'light':'dark'; }
+</script>
+</body>
+</html>
